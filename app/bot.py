@@ -1866,7 +1866,7 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
         repair_label = f" Reparo adicional da asa: -{repaired:.0f}% dano (+{repair_penalty:.0f}s)." if repaired > 0 else ""
         event = (f"🛠️ PIT STOP{sc_label}: {driver_display_name(driver)} trocou "
                  f"{TIRES[old_tire]['label'] if old_tire in TIRES else 'pneus'} por {TIRES[chosen_tire]['label']}. "
-                 f"Parada: {base_pit_loss:.0f}s + {crew_loss:.1f}s da equipe.{repair_label} Restam {driver.tire_changes_remaining} trocas de jogo.")
+                 f"Parada: {base_pit_loss:.0f}s + {crew_loss:.1f}s da equipe.{repair_label} Restam {driver.tire_changes_remaining} pit stop(s).")
     if driver.ability == "Largada Explosiva" and race.current_lap == 1:
         skill_bonus += base * 0.006
     if driver.ability == "Última Volta" and race.current_lap == race.total_laps:
