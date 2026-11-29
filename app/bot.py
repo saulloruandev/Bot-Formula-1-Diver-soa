@@ -51,7 +51,7 @@ CIRCUITS = {
     },
 }
 
-# Calendário expandido: 15 circuitos disponíveis no sorteio e na configuração do lobby.
+# Calendário expandido: 25 circuitos disponíveis no sorteio e na configuração do lobby.
 CIRCUITS.update({
     "Bahrain": {"base_lap": 94.0, "corners": 0.24, "straights": 0.31, "braking": 0.22, "acceleration": 0.15, "control": 0.08, "segments": ["reta", "curva", "reta", "curva", "reta", "curva"]},
     "Jeddah": {"base_lap": 90.0, "corners": 0.20, "straights": 0.38, "braking": 0.15, "acceleration": 0.17, "control": 0.10, "segments": ["reta", "curva", "reta", "reta", "curva", "reta"]},
@@ -65,6 +65,16 @@ CIRCUITS.update({
     "Barcelona": {"base_lap": 91.0, "corners": 0.32, "straights": 0.25, "braking": 0.17, "acceleration": 0.14, "control": 0.16, "segments": ["reta", "curva", "curva", "reta", "curva", "reta"]},
     "Red Bull Ring": {"base_lap": 66.0, "corners": 0.20, "straights": 0.37, "braking": 0.20, "acceleration": 0.15, "control": 0.12, "segments": ["reta", "curva", "reta", "curva", "reta", "curva"]},
     "Yas Marina": {"base_lap": 88.0, "corners": 0.27, "straights": 0.31, "braking": 0.18, "acceleration": 0.14, "control": 0.14, "segments": ["reta", "curva", "reta", "curva", "reta", "curva"]},
+    "Las Vegas": {"base_lap": 95.5, "corners": 0.18, "straights": 0.43, "braking": 0.20, "acceleration": 0.12, "control": 0.07, "segments": ["reta", "reta", "curva", "reta", "curva", "reta"]},
+    "Imola": {"base_lap": 75.0, "corners": 0.34, "straights": 0.22, "braking": 0.18, "acceleration": 0.14, "control": 0.12, "segments": ["reta", "curva", "curva", "reta", "curva", "reta"]},
+    "Portimão": {"base_lap": 90.0, "corners": 0.33, "straights": 0.24, "braking": 0.16, "acceleration": 0.15, "control": 0.12, "segments": ["reta", "curva", "reta", "curva", "curva", "reta"]},
+    "Istanbul Park": {"base_lap": 83.0, "corners": 0.38, "straights": 0.20, "braking": 0.16, "acceleration": 0.13, "control": 0.13, "segments": ["curva", "reta", "curva", "curva", "reta", "curva"]},
+    "Hockenheimring": {"base_lap": 74.0, "corners": 0.22, "straights": 0.38, "braking": 0.18, "acceleration": 0.14, "control": 0.08, "segments": ["reta", "reta", "curva", "reta", "curva", "reta"]},
+    "Nürburgring GP": {"base_lap": 90.0, "corners": 0.32, "straights": 0.25, "braking": 0.17, "acceleration": 0.14, "control": 0.12, "segments": ["curva", "reta", "curva", "reta", "curva", "reta"]},
+    "Paul Ricard": {"base_lap": 92.0, "corners": 0.25, "straights": 0.36, "braking": 0.17, "acceleration": 0.14, "control": 0.08, "segments": ["reta", "curva", "reta", "reta", "curva", "reta"]},
+    "Sepang": {"base_lap": 94.0, "corners": 0.31, "straights": 0.30, "braking": 0.17, "acceleration": 0.13, "control": 0.09, "segments": ["reta", "curva", "curva", "reta", "curva", "reta"]},
+    "Mugello": {"base_lap": 80.0, "corners": 0.40, "straights": 0.18, "braking": 0.15, "acceleration": 0.13, "control": 0.14, "segments": ["curva", "curva", "reta", "curva", "curva", "reta"]},
+    "Kyalami": {"base_lap": 78.0, "corners": 0.29, "straights": 0.29, "braking": 0.16, "acceleration": 0.15, "control": 0.11, "segments": ["reta", "curva", "reta", "curva", "reta", "curva"]},
 })
 
 CIRCUIT_IMAGE_SLUGS = {
@@ -82,7 +92,11 @@ CIRCUIT_IMAGE_SLUGS = {
     "Zandvoort": "zandvoort",
     "Barcelona": "barcelona",
     "Red Bull Ring": "red-bull-ring",
-    "Yas Marina": "yas-marina"
+    "Yas Marina": "yas-marina",
+    "Las Vegas": "las-vegas", "Imola": "imola", "Portimão": "portimao",
+    "Istanbul Park": "istanbul-park", "Hockenheimring": "hockenheimring",
+    "Nürburgring GP": "nurburgring-gp", "Paul Ricard": "paul-ricard",
+    "Sepang": "sepang", "Mugello": "mugello", "Kyalami": "kyalami"
 }
 
 WEATHER = {
@@ -194,7 +208,7 @@ class Driver:
     pit_stops: int = 0
     last_pit_lap: int = 0
     tire_warning_lap: int = 0
-    tire_changes_remaining: int = 1
+    tire_changes_remaining: int = 4
     is_bot: bool = False
     overtakes_made: int = 0
     incidents: int = 0
@@ -1206,6 +1220,16 @@ CIRCUIT_MAP_POINTS = {
     "Barcelona": [(140,110),(300,100),(380,145),(550,110),(660,180),(620,250),(680,315),(520,340),(430,285),(300,325),(180,280),(110,210)],
     "Red Bull Ring": [(150,310),(220,100),(350,140),(480,85),(660,150),(610,290),(470,330),(370,260),(250,340)],
     "Yas Marina": [(140,100),(280,85),(360,130),(500,100),(650,150),(620,220),(560,250),(650,310),(510,340),(390,290),(300,330),(170,280),(110,200)],
+    "Las Vegas": [(100,110),(250,110),(280,170),(430,170),(470,100),(650,100),(690,180),(570,210),(570,310),(390,310),(350,250),(170,250),(100,190)],
+    "Imola": [(130,280),(100,200),(180,100),(330,90),(420,150),(570,120),(680,190),(620,280),(500,320),(380,270),(260,330),(160,320)],
+    "Portimão": [(110,270),(150,140),(280,90),(390,150),(530,100),(680,150),(650,240),(540,300),(600,350),(400,320),(280,260),(160,340)],
+    "Istanbul Park": [(120,260),(170,120),(300,80),(420,140),(520,80),(680,120),(650,220),(530,270),(440,220),(350,330),(220,300),(140,350)],
+    "Hockenheimring": [(120,100),(650,100),(680,170),(540,170),(520,260),(680,260),(650,340),(350,340),(320,250),(120,250)],
+    "Nürburgring GP": [(130,110),(300,90),(430,140),(600,100),(680,180),(610,250),(680,320),(500,340),(400,280),(280,330),(150,270),(100,190)],
+    "Paul Ricard": [(120,110),(650,110),(680,190),(570,240),(680,320),(500,330),(400,260),(250,320),(120,260),(180,190)],
+    "Sepang": [(120,110),(300,80),(420,130),(650,100),(690,190),(600,260),(680,330),(500,340),(400,280),(260,330),(120,270),(170,190)],
+    "Mugello": [(130,280),(100,170),(220,90),(360,120),(480,70),(650,130),(690,230),(580,310),(430,280),(350,350),(220,320),(150,220)],
+    "Kyalami": [(120,280),(160,130),(300,80),(440,130),(600,90),(680,180),(600,260),(490,300),(350,260),(240,330),(130,300)],
 }
 
 
@@ -1284,7 +1308,7 @@ def lobby_embed(race: Race, title=None, description=None):
     else:
         embed.add_field(name="🏎️ Pilotos", value="Ninguém entrou ainda.", inline=False)
     embed.set_image(url="attachment://circuit-preview.png")
-    embed.set_footer(text=f"{'Oficial • pontua na temporada' if race.mode == 'ranked' else 'Casual • ranking normal'} | 15 circuitos • até 10 pilotos • bots opcionais")
+    embed.set_footer(text=f"{'Oficial • pontua na temporada' if race.mode == 'ranked' else 'Casual • ranking normal'} | 25 circuitos • até 10 pilotos • bots opcionais")
     return embed
 
 
@@ -1704,7 +1728,7 @@ class RaceDecisionView(discord.ui.View):
                     if driver is None or driver.finished or driver.retired:
                         return await interaction.response.send_message("Você não é um piloto ativo nesta corrida.", ephemeral=True)
                     if driver.tire_changes_remaining <= 0:
-                        return await interaction.response.send_message("Você já utilizou os 2 jogos de pneus disponíveis (jogo inicial + 1 troca).", ephemeral=True)
+                        return await interaction.response.send_message("Você já utilizou as 4 paradas disponíveis nesta corrida.", ephemeral=True)
                     if driver.last_pit_lap == race.current_lap:
                         return await interaction.response.send_message("Você já fez um pit stop nesta volta.", ephemeral=True)
                     await interaction.response.send_message(
@@ -1727,7 +1751,7 @@ class RaceDecisionView(discord.ui.View):
                 if driver.last_pit_lap == race.current_lap:
                     return await interaction.response.send_message("Você já fez um pit stop nesta volta.", ephemeral=True)
                 if driver.tire_changes_remaining <= 0:
-                    return await interaction.response.send_message("Você já utilizou os 2 jogos de pneus disponíveis (jogo inicial + 1 troca).", ephemeral=True)
+                    return await interaction.response.send_message("Você já utilizou as 4 paradas disponíveis nesta corrida.", ephemeral=True)
                 await interaction.response.send_message(
                     (f"Safety Car ativo: pit stop com perda reduzida. Escolha pneus e se deseja reparar a asa (+4s, até 30% de dano). Dano atual: {driver.car_damage:.0f}%."
                      if race.safety_car_laps > 0 else
@@ -1763,7 +1787,7 @@ class RaceDecisionView(discord.ui.View):
         if pit and race.current_segment_type != "reta" and race.safety_car_laps <= 0:
             return await interaction.response.send_message("Pit stop fora de uma reta só é permitido durante o Safety Car.", ephemeral=True)
         if pit and driver.tire_changes_remaining <= 0:
-            return await interaction.response.send_message("Você já utilizou os 2 jogos de pneus disponíveis (jogo inicial + 1 troca).", ephemeral=True)
+            return await interaction.response.send_message("Você já utilizou as 4 paradas disponíveis nesta corrida.", ephemeral=True)
         if pit and driver.last_pit_lap == race.current_lap:
             return await interaction.response.send_message("Você já fez um pit stop nesta volta.", ephemeral=True)
         async with race.decision_lock:
@@ -1789,10 +1813,10 @@ def segment_base_time(segment, circuit):
 
 def skill_segment_bonus(driver, segment):
     if segment == "reta":
-        # Reta e aceleração predominam; reta impacta a velocidade média.
-        return driver.effective_skill("straights") * 0.095 + driver.effective_skill("acceleration") * 0.065
-    # Curva, frenagem e controle fazem diferença na zona técnica.
-    return driver.effective_skill("curves") * 0.105 + driver.effective_skill("control") * 0.075
+        # Velocidade e motor dão vantagem nas retas, sem criar diferenças exageradas.
+        return driver.effective_skill("straights") * 0.035 + driver.effective_skill("acceleration") * 0.025
+    # Curvas e controle são os atributos decisivos nos trechos técnicos.
+    return driver.effective_skill("curves") * 0.040 + driver.effective_skill("control") * 0.030
 
 
 def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opponent=None):
@@ -1802,6 +1826,14 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
     base = segment_base_time(segment, circuit)
 
     skill_bonus = skill_segment_bonus(driver, segment)
+    # Pilotos com poucos pontos técnicos perdem tempo principalmente nas curvas.
+    # Nas retas, a falta de velocidade/motor tem um efeito menor.
+    if segment == "curva":
+        skill_mistake_penalty = max(0, 4 - driver.effective_skill("curves")) * 0.075
+        skill_mistake_penalty += max(0, 4 - driver.effective_skill("control")) * 0.065
+    else:
+        skill_mistake_penalty = max(0, 4 - driver.effective_skill("straights")) * 0.015
+        skill_mistake_penalty += max(0, 4 - driver.effective_skill("acceleration")) * 0.015
     pit_penalty = 0.0
     event = ""
     if action.get("pit"):
@@ -1883,8 +1915,10 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
     if action["boost"]:
         if driver.energy >= 15:
             driver.energy -= 15
-            energy_adjustment -= base * 0.055
-            event = "⚡ Boost Mode ativado (-15 energia)."
+            # Bônus maior para o piloto que tenta alcançar alguém à frente.
+            boost_gain = base * 0.075 + min(max(opponent_gap or 0.0, 0.0), 12.0) * 0.055
+            energy_adjustment -= boost_gain
+            event = f"⚡ Boost Mode ativado (-15 energia, ganho de ritmo de {boost_gain:.2f}s)."
         else:
             energy_adjustment += base * 0.025
             event = "🔋 Energia insuficiente para Boost Mode."
@@ -1906,9 +1940,10 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
     damage_penalty = driver.car_damage * 0.0018
     mode_risk = mode["risk"]
     random_error = random.uniform(-0.12, 0.12)  # moderado
-    time = base - skill_bonus + tire_wear_penalty + tire_loss + weather_loss + mismatch_loss + mode_adjustment + energy_adjustment + random_error + base * damage_penalty + pit_penalty
+    time = base - skill_bonus + skill_mistake_penalty + tire_wear_penalty + tire_loss + weather_loss + mismatch_loss + mode_adjustment + energy_adjustment + random_error + base * damage_penalty + pit_penalty
 
-    curve_intensity = 1.0 if segment == "curva" else 0.35
+    # A falta de Curvas/Controle pesa nos trechos técnicos, não nas retas.
+    curve_intensity = 1.0 if segment == "curva" else 0.10
     risk = 0.010 + mode["risk"] + line_risk + rain * (0.075 if segment == "curva" else 0.035)
     if wrong_tire:
         risk += 0.055 if rain > 0.65 else 0.025
@@ -1924,13 +1959,13 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
 
     if random.random() < risk:
         severity = random.random()
-        if severity < 0.68:
+        if severity < 0.60:
             lost = base * random.uniform(0.05, 0.14)
             driver.incidents += 1
             driver.spins += 1
             driver.car_damage = min(100.0, driver.car_damage + random.uniform(3, 9))
             event = (event + " " if event else "") + f"💥 Derrapagem/contato: +{driver.car_damage:.0f}% dano, perdeu tempo."
-        elif severity < 0.96:
+        elif severity < 0.90:
             lost = base * random.uniform(0.14, 0.30)
             driver.incidents += 1
             driver.car_damage = min(100.0, driver.car_damage + random.uniform(12, 24))
@@ -1978,7 +2013,9 @@ def calculate_segment_time(driver, race, segment, action, opponent_gap=None, opp
 
     # Recuperação pequena de energia em ritmo normal/seguro; manter tática como decisão.
     if not action["boost"] and not action["attack"]:
-        recovery = 2.0 if action["mode"] in ("normal", "safe") else 0.5
+        base_recovery = 1.5 if action["mode"] in ("normal", "safe") else 0.5
+        # Motor e o bônus de aceleração do estilo aumentam a recarga de energia.
+        recovery = base_recovery + driver.effective_skill("acceleration") * 0.25
         if driver.ability == "Recuperação Rápida":
             recovery += 0.5
         driver.energy = min(100.0, driver.energy + recovery)
@@ -2634,9 +2671,12 @@ async def run_race(race):
                     await publish_important_event(race, overtake_event)
             # Safety Car é reservado a incidentes realmente graves; derrapagens e
             # acidentes moderados não neutralizam a prova.
-            severe_incident = any("acidente grave" in event.lower() or "abandono" in event.lower() for event in lap_events)
+            abandonment = any("abandono" in event.lower() for event in lap_events)
+            severe_accident = any("acidente grave" in event.lower() for event in lap_events)
+            severe_incident = abandonment or severe_accident
             still_running = [d for d in race.drivers.values() if not d.retired]
-            sc_chance = 0.32 if race.total_laps >= 10 else 0.20 if race.total_laps <= 5 else 0.26
+            # Abandono quase sempre neutraliza a prova; acidente grave tem alta chance.
+            sc_chance = 0.92 if abandonment else 0.78 if race.total_laps >= 10 else 0.70
             if severe_incident and len(still_running) > 1 and race.safety_car_laps == 0 and random.random() < sc_chance:
                 race.safety_car_laps = 1
                 safety_car_triggered_this_lap = True
@@ -2847,74 +2887,41 @@ class ProfileSkillsModal(discord.ui.Modal, title="Distribuir 10 pontos pessoais"
         self.curves = discord.ui.TextInput(label="Curvas", placeholder="0 a 10 pontos", default=str(skills.get("curves", 0)), max_length=2)
         self.speed = discord.ui.TextInput(label="Velocidade", placeholder="0 a 10 pontos", default=str(skills.get("speed", 0)), max_length=2)
         self.qualifying = discord.ui.TextInput(label="Classificação", placeholder="0 a 10 pontos", default=str(skills.get("qualifying", 0)), max_length=2)
-        self.engine = discord.ui.TextInput(label="Motor", placeholder="0 a 10 pontos", default=str(skills.get("engine", 0)), max_length=2)
-        for item in (self.tyres, self.curves, self.speed, self.qualifying, self.engine):
+        self.engine_control = discord.ui.TextInput(
+            label="Motor e Controle (ex.: 2, 1)",
+            placeholder="Informe Motor, depois Controle",
+            default=f"{skills.get('engine', 0)}, {skills.get('control', 0)}",
+            max_length=5,
+        )
+        for item in (self.tyres, self.curves, self.speed, self.qualifying, self.engine_control):
             self.add_item(item)
 
     async def on_submit(self, interaction):
         if interaction.user.id != self.owner_id:
             return await interaction.response.send_message("Esse formulário não é seu.", ephemeral=True)
         try:
-            values = [int(item.value.strip()) for item in (self.tyres, self.curves, self.speed, self.qualifying, self.engine)]
+            values = [
+                int(self.tyres.value.strip()),
+                int(self.curves.value.strip()),
+                int(self.speed.value.strip()),
+                int(self.qualifying.value.strip()),
+            ]
+            motor_control = [int(value.strip()) for value in self.engine_control.value.replace(";", ",").split(",")]
+            if len(motor_control) != 2:
+                raise ValueError
+            values.extend(motor_control)
         except ValueError:
-            return await interaction.response.send_message("Preencha os cinco campos com números inteiros de 0 a 10.", ephemeral=True)
-        if any(value < 0 or value > SKILL_POINTS for value in values) or sum(values) > SKILL_POINTS:
-            return await interaction.response.send_message(f"Os cinco valores devem ficar entre 0 e {SKILL_POINTS} e não podem ultrapassar {SKILL_POINTS} pontos somados. Reabra a distribuição e tente novamente.", ephemeral=True)
-        partial = {field[0]: value for field, value in zip(SKILL_FIELDS[:5], values)}
-        await interaction.response.send_message(
-            "Os cinco primeiros atributos foram preenchidos. Clique abaixo para informar Controle e salvar a distribuição.",
-            view=ProfileControlSkillView(self.owner_id, self.source_message_id, self.race, partial),
-            ephemeral=True,
-        )
-
-
-class ProfileControlSkillView(discord.ui.View):
-    def __init__(self, owner_id, source_message_id, race, partial):
-        super().__init__(timeout=120)
-        self.owner_id = owner_id
-        self.source_message_id = source_message_id
-        self.race = race
-        self.partial = partial
-
-    @discord.ui.button(label="Definir Controle", emoji="🎯", style=discord.ButtonStyle.primary)
-    async def define_control(self, interaction, button):
-        if interaction.user.id != self.owner_id:
-            return await interaction.response.send_message("Essa distribuição pertence a outro piloto.", ephemeral=True)
-        await interaction.response.send_modal(ProfileControlSkillModal(
-            self.owner_id, self.source_message_id, self.race, self.partial
-        ))
-
-
-class ProfileControlSkillModal(discord.ui.Modal, title="Finalizar distribuição"):
-    def __init__(self, owner_id, source_message_id, race, partial):
-        super().__init__()
-        self.owner_id = owner_id
-        self.source_message_id = source_message_id
-        self.race = race
-        self.partial = partial
-        profile = gacha_profile(owner_id)
-        self.control = discord.ui.TextInput(
-            label="Controle",
-            placeholder="Informe os pontos de Controle",
-            default=str(profile["skills"].get("control", 0)),
-            max_length=2,
-        )
-        self.add_item(self.control)
-
-    async def on_submit(self, interaction):
-        if interaction.user.id != self.owner_id:
-            return await interaction.response.send_message("Esse formulário não é seu.", ephemeral=True)
-        try:
-            control_value = int(self.control.value.strip())
-        except ValueError:
-            return await interaction.response.send_message("Controle deve ser um número inteiro de 0 a 10.", ephemeral=True)
-        if not 0 <= control_value <= SKILL_POINTS:
-            return await interaction.response.send_message("Controle deve ficar entre 0 e 10.", ephemeral=True)
-        skills = dict(self.partial)
-        skills["control"] = control_value
-        if sum(skills.values()) != SKILL_POINTS:
             return await interaction.response.send_message(
-                f"A distribuição precisa somar exatamente {SKILL_POINTS} pontos. Sua soma atual é {sum(skills.values())}. Reabra Distribuir pontos para ajustar os campos.",
+                "Preencha os quatro primeiros campos com números inteiros e Motor e Controle no formato 2, 1.",
+                ephemeral=True,
+            )
+        if any(value < 0 or value > SKILL_POINTS for value in values):
+            return await interaction.response.send_message(f"Cada atributo deve ficar entre 0 e {SKILL_POINTS} pontos.", ephemeral=True)
+        skills = {field[0]: value for field, value in zip(SKILL_FIELDS, values)}
+        total = sum(skills.values())
+        if total != SKILL_POINTS:
+            return await interaction.response.send_message(
+                f"A distribuição precisa somar exatamente {SKILL_POINTS} pontos. Sua soma atual é {total}. Ajuste os seis valores e envie novamente.",
                 ephemeral=True,
             )
         profile = gacha_profile(self.owner_id)
@@ -2930,7 +2937,7 @@ class ProfileControlSkillModal(discord.ui.Modal, title="Finalizar distribuição
             driver.acceleration = skills["engine"]
             driver.ready = False
         await interaction.response.send_message(
-            "Distribuição salva! Os seis atributos foram identificados individualmente e somam 10 pontos.",
+            "Distribuição salva! Os seis atributos foram atualizados juntos e somam exatamente 10 pontos.",
             ephemeral=True,
         )
         await refresh_profile_message(interaction, self.source_message_id, profile)
@@ -3769,7 +3776,7 @@ def system_embed(page):
             "• A palavra **rodada** nas imagens significa um *spin*: o carro perde aderência/controle e gira ou sai da linha, não é uma volta da corrida.\n\n"
             "**3. Pit Stop e Safety Car**\n"
             "• O botão **Pit Stop** abre um menu privado para escolher o novo composto. A parada normal custa aproximadamente 18s + tempo da equipe. Fazer uma parada sem necessidade pode fazer você perder posições.\n"
-            "• Cada piloto começa com um jogo e tem direito a apenas uma troca. Não é possível fazer várias paradas para trocar pneus.\n"
+            "• Cada piloto pode fazer até 4 pit stops durante a corrida, além do jogo inicial. Use as paradas para trocar pneus e planejar a estratégia.\n"
             "• Quando o Safety Car está ativo, aparece **Pit Stop (Safety Car)** nas curvas e a parada custa cerca de 6s + equipe. Essa redução vale somente durante essa janela; depois, volta ao custo normal.\n"
             "• Durante o Safety Car, o pelotão é aproximado. Por isso, parar nessa janela pode custar menos posições do que parar em ritmo normal."
         )
@@ -3831,9 +3838,9 @@ def system_embed(page):
         "**Piloto e simulação**\n"
         "• Seis atributos e 10 pontos redistribuíveis pelo perfil ou lobby.\n"
         "• Estilo e habilidade únicos equipados; um novo estilo aceito substitui o anterior.\n"
-        "• Pneus, clima, desgaste, energia, pit stops e decisões influenciam a corrida. Cada piloto tem 2 jogos de pneus no total; pit stop sob Safety Car custa menos tempo e a neutralização dura mais uma volta completa.\n"
+        "• Pneus, clima, desgaste, energia, pit stops e decisões influenciam a corrida. Cada piloto pode fazer até 4 pit stops; pit stop sob Safety Car custa menos tempo e a neutralização dura mais uma volta completa.\n"
         "• Adicione bots pelo lobby: eles têm nomes de pilotos conhecidos, estilos aleatórios e tomam decisões automaticamente. Corridas precisam de pelo menos 6 jogadores reais; bots não contam e também não podem ser maioria.\n"
-        "• São 15 circuitos, cada um com uma prévia esquemática no lobby.\n"
+        "• São 25 circuitos, incluindo Las Vegas, cada um com uma prévia esquemática no lobby.\n"
         "• O pódio destaca foto, nome, tempo final e a volta mais rápida válida com o número da volta."
     )
     return discord.Embed(title="🆕 Novidades e sistemas", description=description, color=discord.Color.green())
@@ -3930,7 +3937,7 @@ async def help_f1(ctx):
                 "**Pneus, clima e pit stop**\n"
                 "• Soft é rápido e desgasta mais; Medium equilibra; Hard dura mais. Intermediate serve para pista úmida e Wet para chuva forte.\n"
                 "• O desgaste afeta o tempo dos trechos. Gerenciamento de pneus reduz o desgaste.\n"
-                "• Cada piloto tem o jogo inicial e uma troca de pneus. O pit stop normal custa cerca de 18s + equipe; parar cedo pode fazer perder posições.\n"
+                "• Cada piloto pode fazer até 4 pit stops. O pit stop normal custa cerca de 18s + equipe; parar cedo pode fazer perder posições.\n"
                 "• Durante a janela do Safety Car, a parada cai para cerca de 6s + equipe. A vantagem termina quando a janela acaba.\n"
                 "• O dano do carro aumenta o tempo dos trechos. No pit stop, escolha também reparar a asa: recupera até 30% de dano adicional e acrescenta 4 segundos à parada.\n"
                 "• Mudanças de clima, derrapagens, acidentes e estouros de pneu são probabilísticos."
